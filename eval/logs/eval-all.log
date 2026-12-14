@@ -1,0 +1,86 @@
+===== baseline 00:39:33
+설정 baseline (기준: 3개 에이전트, 상세 설명, 조사·작성 3.8 Flash + 검토 3.5 Flash-Lite, 힌트 프롬프트) · 시나리오 8개 · 서버 https://ai-agent-mainquest5-velog-writer.vercel.app
+S1 ai-agent-mainquest1-health .... ✓ completed · 265초 · $0.060
+S2 ai-agent-mainquest1-health .... ✓ completed · 190초 · $0.030
+S3 mapscle-rag ... ✓ completed · 202초 · $0.040
+S4 ai-agent-mainquest2-inbody-routine-poc .. ✓ completed · 91초 · $0.048
+S5 ai-agent-backend ... ✓ completed · 126초 · $0.051
+S6 ai-agent-yolo ... ✓ completed · 138초 · $0.032
+S7 Hackathon .. ✓ failed · 73초 · $0.007 · 글감 부족으로 자동 진행 불가: 제시된 저장소가 'Initial commit' 하나뿐이며, 추가적인 커밋이나 이슈가 없어 트러블슈팅 사례를 찾을 수 없습니다. 추가적인 개발이나 트러블슈팅 기록이 포함된 저장소를 제공해주시면 분석이 가능합니다.
+S8 this-repo-does-not-exist-mq5 . ✓ failed · 0초 · $0.000 · 저장소를 찾을 수 없습니다. 공개 저장소 URL인지 확인하세요.
+
+저장: eval\results\baseline.json  →  npm run eval:report 로 표 갱신
+===== E1-single 00:57:50
+설정 E1-single (E1 단일 에이전트) · 시나리오 8개 · 서버 https://ai-agent-mainquest5-velog-writer.vercel.app
+S1 ai-agent-mainquest1-health . ✓ completed · 16초 · $0.010
+S2 ai-agent-mainquest1-health . ✓ completed · 14초 · $0.009
+S3 mapscle-rag . ✓ completed · 32초 · $0.016
+S4 ai-agent-mainquest2-inbody-routine-poc . ✓ completed · 20초 · $0.010
+S5 ai-agent-backend .. ✓ completed · 50초 · $0.011
+S6 ai-agent-yolo ... ✓ completed · 175초 · $0.021
+S7 Hackathon . ✗ completed · 41초 · $0.017
+S8 this-repo-does-not-exist-mq5 . ✓ failed · 1초 · $0.000 · 저장소를 찾을 수 없습니다. 공개 저장소 URL인지 확인하세요.
+
+저장: eval\results\E1-single.json  →  npm run eval:report 로 표 갱신
+===== E2-short-desc 01:03:54
+설정 E2-short-desc (E2 도구 설명 한 줄) · 시나리오 8개 · 서버 https://ai-agent-mainquest5-velog-writer.vercel.app
+S1 ai-agent-mainquest1-health .... ✓ completed · 246초 · $0.038
+S2 ai-agent-mainquest1-health .... ✓ completed · 161초 · $0.039
+S3 mapscle-rag .... ✓ completed · 188초 · $0.033
+S4 ai-agent-mainquest2-inbody-routine-poc ... ✓ completed · 128초 · $0.025
+S5 ai-agent-backend ... ✓ completed · 114초 · $0.024
+S6 ai-agent-yolo .... ✓ completed · 232초 · $0.049
+S7 Hackathon . ✓ failed · 9초 · $0.005 · 글감 부족으로 자동 진행 불가: 현재 저장소는 Initial commit 한 건만 존재하며, 개발 과정에서의 트러블슈팅 기록이나 오류 수정 흔적을 찾을 수 없습니다. 프로젝트가 막 시작된 단계여서 구체적인 문제 해결 사례가 없습니다.
+S8 this-repo-does-not-exist-mq5 . ✓ failed · 1초 · $0.000 · 저장소를 찾을 수 없습니다. 공개 저장소 URL인지 확인하세요.
+
+저장: eval\results\E2-short-desc.json  →  npm run eval:report 로 표 갱신
+===== E3-all-lite 01:22:06
+설정 E3-all-lite (E3 전부 3.5 Flash-Lite) · 시나리오 8개 · 서버 https://ai-agent-mainquest5-velog-writer.vercel.app
+S1 ai-agent-mainquest1-health .. ✓ completed · 72초 · $0.028
+S2 ai-agent-mainquest1-health .. ✓ completed · 67초 · $0.020
+S3 mapscle-rag . ✓ completed · 34초 · $0.016
+S4 ai-agent-mainquest2-inbody-routine-poc . ✓ completed · 39초 · $0.016
+S5 ai-agent-backend .. ✓ completed · 82초 · $0.033
+S6 ai-agent-yolo . ✓ completed · 46초 · $0.022
+S7 Hackathon . ✓ failed · 24초 · $0.006 · 글감 부족으로 자동 진행 불가: 해당 저장소는 단 하나의 커밋(Initial commit)만 존재하며, 커밋 메시지나 파일 내용에서 트러블슈팅(오류 수정, 문제 해결 과정 등) 흔적을 찾을 수 없습니다. 실습 초기 단계로 보입니다.
+S8 this-repo-does-not-exist-mq5 . ✓ failed · 2초 · $0.000 · 저장소를 찾을 수 없습니다. 공개 저장소 URL인지 확인하세요.
+
+저장: eval\results\E3-all-lite.json  →  npm run eval:report 로 표 갱신
+===== E3-all-flash 01:28:22
+설정 E3-all-flash (E3 전부 3.8 Flash) · 시나리오 8개 · 서버 https://ai-agent-mainquest5-velog-writer.vercel.app
+S1 ai-agent-mainquest1-health .. ✓ completed · 86초 · $0.029
+S2 ai-agent-mainquest1-health .. ✓ completed · 89초 · $0.023
+S3 mapscle-rag . ✓ completed · 42초 · $0.017
+S4 ai-agent-mainquest2-inbody-routine-poc . ✓ completed · 41초 · $0.015
+S5 ai-agent-backend ... ✓ completed · 113초 · $0.013
+S6 ai-agent-yolo . ✓ completed · 38초 · $0.025
+S7 Hackathon .. ✓ failed · 50초 · $0.011 · 글감 부족으로 자동 진행 불가: 저장소 내에 커밋이 'Initial commit' 하나뿐이며, 트러블슈팅을 겪고 해결한 흔적이나 관련 이슈가 존재하지 않습니다. 개발 단계에서 고민한 내용을 PRD.md에 정리해두었으나, 실제로 발생한 기술적 문제와 그에 대한 해결 과정을 확인하기 어렵습니다.
+S8 this-repo-does-not-exist-mq5 . ✓ failed · 1초 · $0.000 · 저장소를 찾을 수 없습니다. 공개 저장소 URL인지 확인하세요.
+
+저장: eval\results\E3-all-flash.json  →  npm run eval:report 로 표 갱신
+===== E4-no-review 01:36:17
+설정 E4-no-review (E4 검토 단계 없음) · 시나리오 8개 · 서버 https://ai-agent-mainquest5-velog-writer.vercel.app
+S1 ai-agent-mainquest1-health .. ✓ completed · 62초 · $0.012
+S2 ai-agent-mainquest1-health . ✓ completed · 41초 · $0.021
+S3 mapscle-rag . ✓ completed · 38초 · $0.020
+S4 ai-agent-mainquest2-inbody-routine-poc . ✓ completed · 48초 · $0.017
+S5 ai-agent-backend .. ✓ completed · 72초 · $0.022
+S6 ai-agent-yolo .. ✓ completed · 66초 · $0.025
+S7 Hackathon .. ✓ failed · 63초 · $0.009 · 글감 부족으로 자동 진행 불가: 이 저장소는 Initial commit 1개만 존재하며, 버그 수정이나 에러 해결 등의 트러블슈팅 내역이 커밋 히스토리나 문서(PRD 등)에 기록되어 있지 않습니다. 따라서 벨로그 회고 글감으로 쓸 수 있는 구체적인 문제·원인·해결 사례를 2개 이상 구성할 수 없습니다.
+S8 this-repo-does-not-exist-mq5 . ✓ failed · 0초 · $0.000 · 저장소를 찾을 수 없습니다. 공개 저장소 URL인지 확인하세요.
+
+저장: eval\results\E4-no-review.json  →  npm run eval:report 로 표 갱신
+===== E5-base-prompt 01:42:58
+설정 E5-base-prompt (E5 트러블슈팅 힌트 없는 기본 프롬프트) · 시나리오 8개 · 서버 https://ai-agent-mainquest5-velog-writer.vercel.app
+S1 ai-agent-mainquest1-health ... ✓ completed · 154초 · $0.046
+S2 ai-agent-mainquest1-health .. ✓ completed · 102초 · $0.022
+S3 mapscle-rag ..... ✓ completed · 284초 · $0.041
+S4 ai-agent-mainquest2-inbody-routine-poc .. ✓ completed · 81초 · $0.021
+S5 ai-agent-backend .. ✓ completed · 102초 · $0.024
+S6 ai-agent-yolo ..... ✗ failed · 295초 · $0.023 · Gemini API 사용량 한도 초과 (무료 등급은 분당 요청 수가 적습니다. 잠시 후 이어서 실행하세요)
+S7 Hackathon ... ✓ failed · 117초 · $0.014 · 글감 부족으로 자동 진행 불가: 현재 저장소는 'jsseo0420/Hackathon'으로, Initial commit (3d968db) 단 1개의 커밋만 존재하며 PRD 문서와 React/Vite/TypeScript 기반의 애플리케이션 초기 구조 코드가 한 번에 작성되어 올라왔습니다. 따라서 실제 개발 과정에서 발생한 트러블슈팅(오류 수정, 시행착오, 버그 fix 등)의 흔적이나 구체적인 문제 해결 과정을 커밋이나 이슈, 문서에서 찾을 수 없습니다.
+S8 this-repo-does-not-exist-mq5 . ✓ failed · 1초 · $0.000 · 저장소를 찾을 수 없습니다. 공개 저장소 URL인지 확인하세요.
+
+저장: eval\results\E5-base-prompt.json  →  npm run eval:report 로 표 갱신
+표 갱신: 설정 7개, 실패 2건
+===== 끝 02:02:10

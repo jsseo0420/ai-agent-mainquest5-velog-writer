@@ -71,8 +71,20 @@
 - 실험 설정 ([eval/configs.ts](eval/configs.ts)): 기준 / E1 단일 에이전트 / E2 도구 설명 한 줄 / E3 모델 조합 / E4 검토 없음 / E5 힌트 없는 프롬프트
 - `npm run eval -- --config <설정>` → `npm run eval:report` 로 [docs/experiments.md](docs/experiments.md)와 [docs/failures.md](docs/failures.md)의 표를 자동 갱신합니다.
 
+**결과 요약** (배포 URL에서 7개 설정 × 8개 시나리오 = 56건, 2026-12-15)
+
+| 설정 | 기대대로 끝남 | 규칙·근거 | 평균 시간 | 평균 비용(환산) | 비고 |
+|---|---|---|---|---|---|
+| **baseline (채택)** | 8/8 | 100% | 169초 | $0.033 | 글감 사람 대조 5/6 적합 |
+| E1 단일 에이전트 | 7/8 | 100% | 50초 | $0.012 | 커밋 1개 저장소에서 근거 없는 글을 끝까지 씀 (F3) |
+| E2 도구 설명 한 줄 | 8/8 | 100% | 178초 | $0.027 | 없는 근거 제출이 baseline의 약 3배 |
+| E5 힌트 없는 프롬프트 | 7/8 | 100% | 145초 | $0.024 | 자동 글감 적합 최저, 분당 한도 실패 1건 |
+
+모델 비교(E3)는 무료 등급 혼잡으로 요청한 모델이 거의 응답하지 않아 결론을 내지 않았습니다. 전체 표와 분석은 [docs/experiments.md](docs/experiments.md), 실패 사례 F1~F4는 [docs/failures.md](docs/failures.md), 수용 기준 A1~A6(모두 통과)은 [docs/acceptance.md](docs/acceptance.md)에 있습니다.
+
 ### 5. 확장
 
+- **Claude Code 하네스** ([.claude/](.claude)): 메타스킬 `harness-builder`로 설계한 조사·작성·검토 에이전트 3개(교재 8섹션 구조), 에이전트별 스킬 3개, 오케스트레이터 `velog-writing`(재실행·부분 재실행 지원). 진입점은 [CLAUDE.md](CLAUDE.md)의 `## 하네스:` 포인터
 - **MCP 서버** ([mcp/server.mts](mcp/server.mts)): 웹앱과 같은 규칙·검사 코드를 `get_writing_rules`, `check_post_rules`, `verify_references` MCP 도구로 노출 → Claude Code에서도 같은 규칙으로 글을 쓰고 검사
 - 멀티 에이전트(조사·작성·검토), 검토 에이전트 판단 + 코드 검사 이중 확인, 실시간 진행 UI
 
@@ -85,7 +97,18 @@
 | S3 결과 | `/runs/[id]/result` | 최종본 미리보기·원문, 복사·다운로드, 근거, 규칙 검사 |
 | S4 대시보드 | `/dashboard` | 실험 비교 표, 병목, 전체 실행 |
 
-캡처: `docs/screenshots/` (배포 후 추가)
+### S1 홈
+![홈](docs/screenshots/s1-home.png)
+
+### S2 실행 상세 — 단계 진행과 실행 로그(트레이스)
+LLM·도구·사람·시스템 스텝마다 이유, 시간, 비용이 남습니다. 혼잡할 때 대체 모델로 넘어가는 과정(노란색), 스키마 오류로 거절된 제출을 에이전트가 고쳐 다시 내는 과정(빨간색 → 다음 스텝)도 보입니다.
+![실행 상세](docs/screenshots/s2-run-trace.png)
+
+### S3 결과 — DB에 저장된 최종본
+![결과](docs/screenshots/s3-result.png)
+
+### S4 대시보드
+![대시보드](docs/screenshots/s4-dashboard.png)
 
 ## 실행 방법
 

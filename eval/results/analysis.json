@@ -1,0 +1,1183 @@
+[
+  {
+    "config": "baseline",
+    "scenario": "S1",
+    "run_id": "e2e171b8",
+    "status": "completed",
+    "topic": "iOS Safari date 입력 필드 레이아웃 침범 문제 해결",
+    "evidence": [
+      "1120822"
+    ],
+    "llm_ok": 20,
+    "requested_model_share": 0.5,
+    "models": {
+      "gemini-3.5-flash-lite": 20
+    },
+    "busy_retries": 5,
+    "review_failed": 2,
+    "schema_errors": 0,
+    "rejected_evidence": 0,
+    "code_blocks": 3,
+    "chars": 2741
+  },
+  {
+    "config": "baseline",
+    "scenario": "S2",
+    "run_id": "dcfc7677",
+    "status": "completed",
+    "topic": "iOS Safari에서 뷰 전환 시 상세 페이지 깜빡임 해결하기",
+    "evidence": [
+      "ceb46d4"
+    ],
+    "llm_ok": 18,
+    "requested_model_share": 0,
+    "models": {
+      "gemini-3.5-flash-lite": 3,
+      "gemini-3.1-flash-lite": 15
+    },
+    "busy_retries": 12,
+    "review_failed": 1,
+    "schema_errors": 0,
+    "rejected_evidence": 0,
+    "code_blocks": 0,
+    "chars": 1212
+  },
+  {
+    "config": "baseline",
+    "scenario": "S3",
+    "run_id": "e01e8345",
+    "status": "completed",
+    "topic": "브라우저 RAG 챗봇의 하이브리드 검색과 스트리밍 답변 파이프라인 구축",
+    "evidence": [
+      "638ec28",
+      "src/rag/engines.ts"
+    ],
+    "llm_ok": 16,
+    "requested_model_share": 0.25,
+    "models": {
+      "gemini-3.1-flash-lite": 4,
+      "gemini-3.5-flash-lite": 11,
+      "gemini-3-flash-preview": 1
+    },
+    "busy_retries": 12,
+    "review_failed": 0,
+    "schema_errors": 1,
+    "rejected_evidence": 1,
+    "code_blocks": 0,
+    "chars": 1841
+  },
+  {
+    "config": "baseline",
+    "scenario": "S4",
+    "run_id": "370b9e8c",
+    "status": "completed",
+    "topic": "Gemini API 무료 등급 Rate Limit(503/429) 대응과 캐시 재실시 로직 개선",
+    "evidence": [
+      "8d95703",
+      "9d2cc52",
+      "notebooks/poc.ipynb"
+    ],
+    "llm_ok": 24,
+    "requested_model_share": 0.4166666666666667,
+    "models": {
+      "gemini-3.5-flash-lite": 24
+    },
+    "busy_retries": 4,
+    "review_failed": 1,
+    "schema_errors": 0,
+    "rejected_evidence": 0,
+    "code_blocks": 0,
+    "chars": 1471
+  },
+  {
+    "config": "baseline",
+    "scenario": "S5",
+    "run_id": "5d66afed",
+    "status": "completed",
+    "topic": "Render 배포 시 환경변수 누락으로 인한 서버 중지(Exited with status 1) 오류 해결하기",
+    "evidence": [
+      "README.md"
+    ],
+    "llm_ok": 19,
+    "requested_model_share": 0.47368421052631576,
+    "models": {
+      "gemini-3.5-flash-lite": 19
+    },
+    "busy_retries": 5,
+    "review_failed": 3,
+    "schema_errors": 0,
+    "rejected_evidence": 0,
+    "code_blocks": 1,
+    "chars": 1896
+  },
+  {
+    "config": "baseline",
+    "scenario": "S6",
+    "run_id": "cf58be20",
+    "status": "completed",
+    "topic": "YOLO 서비스 개발 중 스마트폰 EXIF 회전 정보 누락으로 인한 좌표 어긋남 해결",
+    "evidence": [
+      "SUBMISSION.md",
+      "docs/REVIEW.md",
+      "5a193fc"
+    ],
+    "llm_ok": 14,
+    "requested_model_share": 0,
+    "models": {
+      "gemini-3.5-flash-lite": 10,
+      "gemini-3.1-flash-lite": 4
+    },
+    "busy_retries": 9,
+    "review_failed": 0,
+    "schema_errors": 0,
+    "rejected_evidence": 0,
+    "code_blocks": 1,
+    "chars": 1810
+  },
+  {
+    "config": "baseline",
+    "scenario": "S7",
+    "run_id": "976a4e8c",
+    "status": "failed",
+    "topic": null,
+    "evidence": [],
+    "llm_ok": 7,
+    "requested_model_share": 0,
+    "models": {
+      "gemini-3.1-flash-lite": 6,
+      "gemini-3-flash-preview": 1
+    },
+    "busy_retries": 4,
+    "review_failed": 0,
+    "schema_errors": 0,
+    "rejected_evidence": 0,
+    "code_blocks": 0,
+    "chars": 0
+  },
+  {
+    "config": "baseline",
+    "scenario": "S8",
+    "run_id": "8b8bc16d",
+    "status": "failed",
+    "topic": null,
+    "evidence": [],
+    "llm_ok": 0,
+    "requested_model_share": null,
+    "models": {},
+    "busy_retries": 0,
+    "review_failed": 0,
+    "schema_errors": 0,
+    "rejected_evidence": 0,
+    "code_blocks": 0,
+    "chars": 0
+  },
+  {
+    "config": "E1-single",
+    "scenario": "S1",
+    "run_id": "0d2dd919",
+    "status": "completed",
+    "topic": null,
+    "evidence": [],
+    "llm_ok": 8,
+    "requested_model_share": 0,
+    "models": {
+      "gemini-3.1-flash-lite": 8
+    },
+    "busy_retries": 1,
+    "review_failed": 0,
+    "schema_errors": 0,
+    "rejected_evidence": 0,
+    "code_blocks": 0,
+    "chars": 1285
+  },
+  {
+    "config": "E1-single",
+    "scenario": "S2",
+    "run_id": "817ca95f",
+    "status": "completed",
+    "topic": null,
+    "evidence": [],
+    "llm_ok": 7,
+    "requested_model_share": 0,
+    "models": {
+      "gemini-3.1-flash-lite": 7
+    },
+    "busy_retries": 1,
+    "review_failed": 0,
+    "schema_errors": 0,
+    "rejected_evidence": 0,
+    "code_blocks": 0,
+    "chars": 1304
+  },
+  {
+    "config": "E1-single",
+    "scenario": "S3",
+    "run_id": "f2a78c33",
+    "status": "completed",
+    "topic": null,
+    "evidence": [],
+    "llm_ok": 7,
+    "requested_model_share": 0,
+    "models": {
+      "gemini-3.1-flash-lite": 7
+    },
+    "busy_retries": 2,
+    "review_failed": 0,
+    "schema_errors": 0,
+    "rejected_evidence": 0,
+    "code_blocks": 0,
+    "chars": 1263
+  },
+  {
+    "config": "E1-single",
+    "scenario": "S4",
+    "run_id": "8b55ebe6",
+    "status": "completed",
+    "topic": null,
+    "evidence": [],
+    "llm_ok": 8,
+    "requested_model_share": 0,
+    "models": {
+      "gemini-3.1-flash-lite": 8
+    },
+    "busy_retries": 1,
+    "review_failed": 0,
+    "schema_errors": 1,
+    "rejected_evidence": 0,
+    "code_blocks": 0,
+    "chars": 984
+  },
+  {
+    "config": "E1-single",
+    "scenario": "S5",
+    "run_id": "5971edcf",
+    "status": "completed",
+    "topic": null,
+    "evidence": [],
+    "llm_ok": 8,
+    "requested_model_share": 0,
+    "models": {
+      "gemini-3.1-flash-lite": 8
+    },
+    "busy_retries": 2,
+    "review_failed": 0,
+    "schema_errors": 0,
+    "rejected_evidence": 0,
+    "code_blocks": 0,
+    "chars": 1016
+  },
+  {
+    "config": "E1-single",
+    "scenario": "S6",
+    "run_id": "8a570fe4",
+    "status": "completed",
+    "topic": null,
+    "evidence": [],
+    "llm_ok": 10,
+    "requested_model_share": 0,
+    "models": {
+      "gemini-3.5-flash-lite": 5,
+      "gemini-3.1-flash-lite": 5
+    },
+    "busy_retries": 3,
+    "review_failed": 0,
+    "schema_errors": 0,
+    "rejected_evidence": 0,
+    "code_blocks": 0,
+    "chars": 1397
+  },
+  {
+    "config": "E1-single",
+    "scenario": "S7",
+    "run_id": "142ef987",
+    "status": "completed",
+    "topic": null,
+    "evidence": [],
+    "llm_ok": 15,
+    "requested_model_share": 0,
+    "models": {
+      "gemini-3.1-flash-lite": 15
+    },
+    "busy_retries": 2,
+    "review_failed": 0,
+    "schema_errors": 0,
+    "rejected_evidence": 0,
+    "code_blocks": 2,
+    "chars": 1201
+  },
+  {
+    "config": "E1-single",
+    "scenario": "S8",
+    "run_id": "b1c94be4",
+    "status": "failed",
+    "topic": null,
+    "evidence": [],
+    "llm_ok": 0,
+    "requested_model_share": null,
+    "models": {},
+    "busy_retries": 0,
+    "review_failed": 0,
+    "schema_errors": 0,
+    "rejected_evidence": 0,
+    "code_blocks": 0,
+    "chars": 0
+  },
+  {
+    "config": "E2-short-desc",
+    "scenario": "S1",
+    "run_id": "20043a8e",
+    "status": "completed",
+    "topic": "iOS Safari에서 화면 전환 시 깜빡임(flicker) 현상 해결하기",
+    "evidence": [
+      "db3ee59",
+      "lib/detail-morph.ts"
+    ],
+    "llm_ok": 21,
+    "requested_model_share": 0,
+    "models": {
+      "gemini-3.1-flash-lite": 19,
+      "gemini-3.5-flash-lite": 1,
+      "gemini-3-flash-preview": 1
+    },
+    "busy_retries": 12,
+    "review_failed": 1,
+    "schema_errors": 1,
+    "rejected_evidence": 1,
+    "code_blocks": 1,
+    "chars": 1706
+  },
+  {
+    "config": "E2-short-desc",
+    "scenario": "S2",
+    "run_id": "64b1d686",
+    "status": "completed",
+    "topic": "iOS에서 운동 상세 화면 열고 닫기(View Transitions) 애니메이션 깜빡임 및 레이아웃 어긋남 문제 해결",
+    "evidence": [
+      "746a445",
+      "ceb46d4",
+      "lib/detail-morph.ts"
+    ],
+    "llm_ok": 16,
+    "requested_model_share": 0,
+    "models": {
+      "gemini-3.5-flash-lite": 9,
+      "gemini-3.1-flash-lite": 7
+    },
+    "busy_retries": 4,
+    "review_failed": 0,
+    "schema_errors": 1,
+    "rejected_evidence": 1,
+    "code_blocks": 0,
+    "chars": 1488
+  },
+  {
+    "config": "E2-short-desc",
+    "scenario": "S3",
+    "run_id": "2f4c0e8b",
+    "status": "completed",
+    "topic": "RAG 챗봇의 기구 불일치 문제 해결: 도감 자료 활용 최적화",
+    "evidence": [
+      "928302d",
+      "PRD.md"
+    ],
+    "llm_ok": 15,
+    "requested_model_share": 0,
+    "models": {
+      "gemini-3.1-flash-lite": 12,
+      "gemini-3.5-flash-lite": 2,
+      "gemini-3-flash-preview": 1
+    },
+    "busy_retries": 15,
+    "review_failed": 1,
+    "schema_errors": 0,
+    "rejected_evidence": 0,
+    "code_blocks": 0,
+    "chars": 1185
+  },
+  {
+    "config": "E2-short-desc",
+    "scenario": "S4",
+    "run_id": "6b91d7a4",
+    "status": "completed",
+    "topic": "Gemini API 무료 등급 호출 한도 대응: Pacing과 Retry 전략",
+    "evidence": [
+      "9d2cc52"
+    ],
+    "llm_ok": 15,
+    "requested_model_share": 0.26666666666666666,
+    "models": {
+      "gemini-3.1-flash-lite": 9,
+      "gemini-3.5-flash-lite": 6
+    },
+    "busy_retries": 3,
+    "review_failed": 1,
+    "schema_errors": 0,
+    "rejected_evidence": 0,
+    "code_blocks": 0,
+    "chars": 1071
+  },
+  {
+    "config": "E2-short-desc",
+    "scenario": "S5",
+    "run_id": "a7beb956",
+    "status": "completed",
+    "topic": "로컬 SQLite에서 클라우드 Supabase(Auth + RLS)로 백엔드 아키텍처 전환하기",
+    "evidence": [
+      "966d662",
+      "supabase/schema.sql"
+    ],
+    "llm_ok": 10,
+    "requested_model_share": 0,
+    "models": {
+      "gemini-3.5-flash-lite": 6,
+      "gemini-3.1-flash-lite": 4
+    },
+    "busy_retries": 4,
+    "review_failed": 0,
+    "schema_errors": 0,
+    "rejected_evidence": 0,
+    "code_blocks": 0,
+    "chars": 1670
+  },
+  {
+    "config": "E2-short-desc",
+    "scenario": "S6",
+    "run_id": "dfe1518c",
+    "status": "completed",
+    "topic": "YOLO 이미지 분석 시 EXIF 회전 문제 해결하기",
+    "evidence": [
+      "docs/REVIEW.md",
+      "SUBMISSION.md"
+    ],
+    "llm_ok": 29,
+    "requested_model_share": 0,
+    "models": {
+      "gemini-3.5-flash-lite": 2,
+      "gemini-3.1-flash-lite": 27
+    },
+    "busy_retries": 14,
+    "review_failed": 1,
+    "schema_errors": 7,
+    "rejected_evidence": 1,
+    "code_blocks": 0,
+    "chars": 1446
+  },
+  {
+    "config": "E2-short-desc",
+    "scenario": "S7",
+    "run_id": "09cb7012",
+    "status": "failed",
+    "topic": null,
+    "evidence": [],
+    "llm_ok": 6,
+    "requested_model_share": 0,
+    "models": {
+      "gemini-3.1-flash-lite": 6
+    },
+    "busy_retries": 1,
+    "review_failed": 0,
+    "schema_errors": 0,
+    "rejected_evidence": 0,
+    "code_blocks": 0,
+    "chars": 0
+  },
+  {
+    "config": "E2-short-desc",
+    "scenario": "S8",
+    "run_id": "7b903004",
+    "status": "failed",
+    "topic": null,
+    "evidence": [],
+    "llm_ok": 0,
+    "requested_model_share": null,
+    "models": {},
+    "busy_retries": 0,
+    "review_failed": 0,
+    "schema_errors": 0,
+    "rejected_evidence": 0,
+    "code_blocks": 0,
+    "chars": 0
+  },
+  {
+    "config": "E3-all-flash",
+    "scenario": "S1",
+    "run_id": "ee5812ec",
+    "status": "completed",
+    "topic": "비밀번호 재설정 링크가 다른 브라우저에서도 정상 작동하게 만들기",
+    "evidence": [
+      "6637697",
+      "app/account/reset-password/ResetPasswordForm.tsx"
+    ],
+    "llm_ok": 14,
+    "requested_model_share": 0,
+    "models": {
+      "gemini-3-flash-preview": 1,
+      "gemini-3.5-flash-lite": 3,
+      "gemini-3.1-flash-lite": 10
+    },
+    "busy_retries": 10,
+    "review_failed": 0,
+    "schema_errors": 1,
+    "rejected_evidence": 1,
+    "code_blocks": 0,
+    "chars": 1602
+  },
+  {
+    "config": "E3-all-flash",
+    "scenario": "S2",
+    "run_id": "1b88273e",
+    "status": "completed",
+    "topic": "iOS Safari에서 View Transitions 사용 시 발생하는 화면 깜빡임 문제 해결",
+    "evidence": [
+      "db3ee59",
+      "0edc7d5"
+    ],
+    "llm_ok": 17,
+    "requested_model_share": 0,
+    "models": {
+      "gemini-3.1-flash-lite": 16,
+      "gemini-3.5-flash-lite": 1
+    },
+    "busy_retries": 7,
+    "review_failed": 0,
+    "schema_errors": 1,
+    "rejected_evidence": 2,
+    "code_blocks": 0,
+    "chars": 1563
+  },
+  {
+    "config": "E3-all-flash",
+    "scenario": "S3",
+    "run_id": "3a42e44f",
+    "status": "completed",
+    "topic": "RAG 챗봇에서 도감 외 정보(기구 변형) 대응하기",
+    "evidence": [
+      "928302d"
+    ],
+    "llm_ok": 12,
+    "requested_model_share": 0,
+    "models": {
+      "gemini-3.1-flash-lite": 12
+    },
+    "busy_retries": 3,
+    "review_failed": 0,
+    "schema_errors": 0,
+    "rejected_evidence": 0,
+    "code_blocks": 0,
+    "chars": 1278
+  },
+  {
+    "config": "E3-all-flash",
+    "scenario": "S4",
+    "run_id": "7c436fb1",
+    "status": "completed",
+    "topic": "Gemini API 무료 등급 이용 시 속도 제한(Rate Limit) 문제 해결하기",
+    "evidence": [
+      "9d2cc52"
+    ],
+    "llm_ok": 13,
+    "requested_model_share": 0,
+    "models": {
+      "gemini-3.1-flash-lite": 13
+    },
+    "busy_retries": 4,
+    "review_failed": 0,
+    "schema_errors": 0,
+    "rejected_evidence": 0,
+    "code_blocks": 0,
+    "chars": 1344
+  },
+  {
+    "config": "E3-all-flash",
+    "scenario": "S5",
+    "run_id": "e34bbcbb",
+    "status": "completed",
+    "topic": "Render 백엔드 배포 시 'Exited with status 1' 오류 해결하기",
+    "evidence": [
+      "README.md"
+    ],
+    "llm_ok": 11,
+    "requested_model_share": 0,
+    "models": {
+      "gemini-3.1-flash-lite": 11
+    },
+    "busy_retries": 6,
+    "review_failed": 0,
+    "schema_errors": 0,
+    "rejected_evidence": 0,
+    "code_blocks": 1,
+    "chars": 1443
+  },
+  {
+    "config": "E3-all-flash",
+    "scenario": "S6",
+    "run_id": "e0d1d9ca",
+    "status": "completed",
+    "topic": "이미지 EXIF 회전 정보에 따른 객체 탐지 좌표 불일치 해결",
+    "evidence": [
+      "docs/REVIEW.md",
+      "SUBMISSION.md"
+    ],
+    "llm_ok": 15,
+    "requested_model_share": 0,
+    "models": {
+      "gemini-3.1-flash-lite": 15
+    },
+    "busy_retries": 3,
+    "review_failed": 0,
+    "schema_errors": 0,
+    "rejected_evidence": 0,
+    "code_blocks": 0,
+    "chars": 1491
+  },
+  {
+    "config": "E3-all-flash",
+    "scenario": "S7",
+    "run_id": "3d28d0ce",
+    "status": "failed",
+    "topic": null,
+    "evidence": [],
+    "llm_ok": 10,
+    "requested_model_share": 0,
+    "models": {
+      "gemini-3.1-flash-lite": 9,
+      "gemini-3.5-flash-lite": 1
+    },
+    "busy_retries": 6,
+    "review_failed": 0,
+    "schema_errors": 0,
+    "rejected_evidence": 0,
+    "code_blocks": 0,
+    "chars": 0
+  },
+  {
+    "config": "E3-all-flash",
+    "scenario": "S8",
+    "run_id": "d1a6e20b",
+    "status": "failed",
+    "topic": null,
+    "evidence": [],
+    "llm_ok": 0,
+    "requested_model_share": null,
+    "models": {},
+    "busy_retries": 0,
+    "review_failed": 0,
+    "schema_errors": 0,
+    "rejected_evidence": 0,
+    "code_blocks": 0,
+    "chars": 0
+  },
+  {
+    "config": "E3-all-lite",
+    "scenario": "S1",
+    "run_id": "15c1fa25",
+    "status": "completed",
+    "topic": "iOS 모바일 웹에서 뷰 트랜지션(View Transitions API) 깜빡임 문제 해결하기",
+    "evidence": [
+      "746a445",
+      "lib/detail-morph.ts"
+    ],
+    "llm_ok": 13,
+    "requested_model_share": 0.3076923076923077,
+    "models": {
+      "gemini-3.1-flash-lite": 9,
+      "gemini-3.5-flash-lite": 4
+    },
+    "busy_retries": 4,
+    "review_failed": 0,
+    "schema_errors": 1,
+    "rejected_evidence": 1,
+    "code_blocks": 0,
+    "chars": 1867
+  },
+  {
+    "config": "E3-all-lite",
+    "scenario": "S2",
+    "run_id": "a1a7416f",
+    "status": "completed",
+    "topic": "iOS 웹뷰에서 화면 전환 시 발생하는 UI 깜빡임 해결하기 (View Transitions API의 한계 극복)",
+    "evidence": [
+      "ceb46d4",
+      "0edc7d5"
+    ],
+    "llm_ok": 15,
+    "requested_model_share": 0,
+    "models": {
+      "gemini-3.1-flash-lite": 15
+    },
+    "busy_retries": 6,
+    "review_failed": 0,
+    "schema_errors": 1,
+    "rejected_evidence": 1,
+    "code_blocks": 0,
+    "chars": 1364
+  },
+  {
+    "config": "E3-all-lite",
+    "scenario": "S3",
+    "run_id": "28d5ad3d",
+    "status": "completed",
+    "topic": "RAG 챗봇의 기구 정보 불일치 문제 해결 및 거절 로직 개선",
+    "evidence": [
+      "928302d",
+      "PRD.md"
+    ],
+    "llm_ok": 11,
+    "requested_model_share": 0,
+    "models": {
+      "gemini-3.1-flash-lite": 11
+    },
+    "busy_retries": 3,
+    "review_failed": 0,
+    "schema_errors": 0,
+    "rejected_evidence": 0,
+    "code_blocks": 0,
+    "chars": 1235
+  },
+  {
+    "config": "E3-all-lite",
+    "scenario": "S4",
+    "run_id": "11f56648",
+    "status": "completed",
+    "topic": "Gemini Flash API 모델명 변경 대응기",
+    "evidence": [
+      "8d95703"
+    ],
+    "llm_ok": 13,
+    "requested_model_share": 0,
+    "models": {
+      "gemini-3.1-flash-lite": 13
+    },
+    "busy_retries": 4,
+    "review_failed": 0,
+    "schema_errors": 0,
+    "rejected_evidence": 0,
+    "code_blocks": 0,
+    "chars": 1174
+  },
+  {
+    "config": "E3-all-lite",
+    "scenario": "S5",
+    "run_id": "5205a88a",
+    "status": "completed",
+    "topic": "포트 충돌로 인한 API 오류 해결 (기존 프로세스 점유)",
+    "evidence": [
+      "README.md"
+    ],
+    "llm_ok": 20,
+    "requested_model_share": 0,
+    "models": {
+      "gemini-3.1-flash-lite": 20
+    },
+    "busy_retries": 9,
+    "review_failed": 2,
+    "schema_errors": 0,
+    "rejected_evidence": 0,
+    "code_blocks": 0,
+    "chars": 1447
+  },
+  {
+    "config": "E3-all-lite",
+    "scenario": "S6",
+    "run_id": "5a93087f",
+    "status": "completed",
+    "topic": "YOLO 모델 추론 시 EXIF 회전 정보 미반영으로 인한 박스 좌표 오류 해결",
+    "evidence": [
+      "docs/REVIEW.md",
+      "SUBMISSION.md"
+    ],
+    "llm_ok": 14,
+    "requested_model_share": 0,
+    "models": {
+      "gemini-3.1-flash-lite": 14
+    },
+    "busy_retries": 3,
+    "review_failed": 0,
+    "schema_errors": 1,
+    "rejected_evidence": 0,
+    "code_blocks": 0,
+    "chars": 1382
+  },
+  {
+    "config": "E3-all-lite",
+    "scenario": "S7",
+    "run_id": "417467b1",
+    "status": "failed",
+    "topic": null,
+    "evidence": [],
+    "llm_ok": 8,
+    "requested_model_share": 0,
+    "models": {
+      "gemini-3.1-flash-lite": 8
+    },
+    "busy_retries": 1,
+    "review_failed": 0,
+    "schema_errors": 0,
+    "rejected_evidence": 0,
+    "code_blocks": 0,
+    "chars": 0
+  },
+  {
+    "config": "E3-all-lite",
+    "scenario": "S8",
+    "run_id": "5f71f8f4",
+    "status": "failed",
+    "topic": null,
+    "evidence": [],
+    "llm_ok": 0,
+    "requested_model_share": null,
+    "models": {},
+    "busy_retries": 0,
+    "review_failed": 0,
+    "schema_errors": 0,
+    "rejected_evidence": 0,
+    "code_blocks": 0,
+    "chars": 0
+  },
+  {
+    "config": "E4-no-review",
+    "scenario": "S1",
+    "run_id": "40768352",
+    "status": "completed",
+    "topic": "Supabase 비밀번호 재설정 링크가 다른 브라우저에서 만료되는 문제 해결",
+    "evidence": [
+      "6637697"
+    ],
+    "llm_ok": 8,
+    "requested_model_share": 0,
+    "models": {
+      "gemini-3.1-flash-lite": 7,
+      "gemini-3.5-flash-lite": 1
+    },
+    "busy_retries": 6,
+    "review_failed": 0,
+    "schema_errors": 0,
+    "rejected_evidence": 0,
+    "code_blocks": 0,
+    "chars": 1546
+  },
+  {
+    "config": "E4-no-review",
+    "scenario": "S2",
+    "run_id": "b3c2c37e",
+    "status": "completed",
+    "topic": "iOS Safari에서 부드러운 화면 전환을 위한 커스텀 모핑 애니메이션 구현",
+    "evidence": [
+      "db3ee59",
+      "0edc7d5",
+      "lib/detail-morph.ts"
+    ],
+    "llm_ok": 15,
+    "requested_model_share": 0,
+    "models": {
+      "gemini-3.1-flash-lite": 15
+    },
+    "busy_retries": 2,
+    "review_failed": 0,
+    "schema_errors": 2,
+    "rejected_evidence": 3,
+    "code_blocks": 0,
+    "chars": 1565
+  },
+  {
+    "config": "E4-no-review",
+    "scenario": "S3",
+    "run_id": "ca4ea4d8",
+    "status": "completed",
+    "topic": "도감 자료와 다른 기구 질문 처리하기: RAG 챗봇의 기구 수식어 인식 규칙 추가",
+    "evidence": [
+      "928302d",
+      "PRD.md"
+    ],
+    "llm_ok": 10,
+    "requested_model_share": 0,
+    "models": {
+      "gemini-3.1-flash-lite": 10
+    },
+    "busy_retries": 3,
+    "review_failed": 0,
+    "schema_errors": 0,
+    "rejected_evidence": 0,
+    "code_blocks": 0,
+    "chars": 1154
+  },
+  {
+    "config": "E4-no-review",
+    "scenario": "S4",
+    "run_id": "d2a39828",
+    "status": "completed",
+    "topic": "Gemini API 무료 등급 호출 제한 및 오류 해결하기",
+    "evidence": [
+      "8d95703",
+      "9d2cc52"
+    ],
+    "llm_ok": 10,
+    "requested_model_share": 0,
+    "models": {
+      "gemini-3.1-flash-lite": 9,
+      "gemini-3-flash-preview": 1
+    },
+    "busy_retries": 4,
+    "review_failed": 0,
+    "schema_errors": 0,
+    "rejected_evidence": 0,
+    "code_blocks": 0,
+    "chars": 1727
+  },
+  {
+    "config": "E4-no-review",
+    "scenario": "S5",
+    "run_id": "c182729f",
+    "status": "completed",
+    "topic": "SQLite에서 Supabase 클라우드 DB + RLS 보안 구조로 전환하기",
+    "evidence": [
+      "966d662",
+      "supabase/schema.sql"
+    ],
+    "llm_ok": 8,
+    "requested_model_share": 0,
+    "models": {
+      "gemini-3.5-flash-lite": 8
+    },
+    "busy_retries": 4,
+    "review_failed": 0,
+    "schema_errors": 0,
+    "rejected_evidence": 0,
+    "code_blocks": 1,
+    "chars": 1863
+  },
+  {
+    "config": "E4-no-review",
+    "scenario": "S6",
+    "run_id": "c3c156b2",
+    "status": "completed",
+    "topic": "스마트폰 사진 업로드 시 EXIF 회전 정보 누락으로 인한 객체 탐지 좌표 어긋남 문제 해결",
+    "evidence": [
+      "app.py",
+      "SUBMISSION.md"
+    ],
+    "llm_ok": 11,
+    "requested_model_share": 0,
+    "models": {
+      "gemini-3.5-flash-lite": 11
+    },
+    "busy_retries": 2,
+    "review_failed": 0,
+    "schema_errors": 0,
+    "rejected_evidence": 0,
+    "code_blocks": 1,
+    "chars": 1728
+  },
+  {
+    "config": "E4-no-review",
+    "scenario": "S7",
+    "run_id": "306543e9",
+    "status": "failed",
+    "topic": null,
+    "evidence": [],
+    "llm_ok": 6,
+    "requested_model_share": 0,
+    "models": {
+      "gemini-3.5-flash-lite": 6
+    },
+    "busy_retries": 1,
+    "review_failed": 0,
+    "schema_errors": 0,
+    "rejected_evidence": 0,
+    "code_blocks": 0,
+    "chars": 0
+  },
+  {
+    "config": "E4-no-review",
+    "scenario": "S8",
+    "run_id": "86e062b4",
+    "status": "failed",
+    "topic": null,
+    "evidence": [],
+    "llm_ok": 0,
+    "requested_model_share": null,
+    "models": {},
+    "busy_retries": 0,
+    "review_failed": 0,
+    "schema_errors": 0,
+    "rejected_evidence": 0,
+    "code_blocks": 0,
+    "chars": 0
+  },
+  {
+    "config": "E5-base-prompt",
+    "scenario": "S1",
+    "run_id": "74a0707f",
+    "status": "completed",
+    "topic": "iOS에서 input type=\"date\"가 메모 칸을 침범하던 레이아웃 문제 해결하기",
+    "evidence": [
+      "1120822"
+    ],
+    "llm_ok": 14,
+    "requested_model_share": 0.2857142857142857,
+    "models": {
+      "gemini-3.5-flash-lite": 14
+    },
+    "busy_retries": 6,
+    "review_failed": 1,
+    "schema_errors": 0,
+    "rejected_evidence": 0,
+    "code_blocks": 3,
+    "chars": 2966
+  },
+  {
+    "config": "E5-base-prompt",
+    "scenario": "S2",
+    "run_id": "46ff53fe",
+    "status": "completed",
+    "topic": "iOS에서 웹 애니메이션 최적화: View Transitions 대신 직접 덮개(Cover) 활용하기",
+    "evidence": [
+      "746a445",
+      "ceb46d4",
+      "lib/detail-morph.ts"
+    ],
+    "llm_ok": 12,
+    "requested_model_share": 0,
+    "models": {
+      "gemini-3.5-flash-lite": 3,
+      "gemini-3.1-flash-lite": 9
+    },
+    "busy_retries": 7,
+    "review_failed": 0,
+    "schema_errors": 1,
+    "rejected_evidence": 1,
+    "code_blocks": 0,
+    "chars": 1518
+  },
+  {
+    "config": "E5-base-prompt",
+    "scenario": "S3",
+    "run_id": "5c2df22f",
+    "status": "completed",
+    "topic": "도감과 다른 기구(바벨·머신 변형) 질문 대응을 위한 RAG 파이프라인 규칙 개선 트러블슈팅",
+    "evidence": [
+      "928302d",
+      "PRD.md"
+    ],
+    "llm_ok": 16,
+    "requested_model_share": 0,
+    "models": {
+      "gemini-3.1-flash-lite": 9,
+      "gemini-3.5-flash-lite": 7
+    },
+    "busy_retries": 31,
+    "review_failed": 1,
+    "schema_errors": 0,
+    "rejected_evidence": 0,
+    "code_blocks": 0,
+    "chars": 1445
+  },
+  {
+    "config": "E5-base-prompt",
+    "scenario": "S4",
+    "run_id": "e07efa26",
+    "status": "completed",
+    "topic": "Gemini API 무료 등급 한도에 따른 호출 안정성 개선",
+    "evidence": [
+      "9d2cc52",
+      "9d2cc52"
+    ],
+    "llm_ok": 16,
+    "requested_model_share": 0,
+    "models": {
+      "gemini-3.1-flash-lite": 15,
+      "gemini-3.5-flash-lite": 1
+    },
+    "busy_retries": 7,
+    "review_failed": 0,
+    "schema_errors": 1,
+    "rejected_evidence": 1,
+    "code_blocks": 0,
+    "chars": 1441
+  },
+  {
+    "config": "E5-base-prompt",
+    "scenario": "S5",
+    "run_id": "d1c76ebe",
+    "status": "completed",
+    "topic": "백엔드 전환 후 서버 포트 충돌로 인한 API 호출 오류 해결",
+    "evidence": [
+      "README.md",
+      "966d662"
+    ],
+    "llm_ok": 13,
+    "requested_model_share": 0,
+    "models": {
+      "gemini-3.1-flash-lite": 11,
+      "gemini-3.5-flash-lite": 1,
+      "gemini-3-flash-preview": 1
+    },
+    "busy_retries": 10,
+    "review_failed": 0,
+    "schema_errors": 1,
+    "rejected_evidence": 1,
+    "code_blocks": 0,
+    "chars": 1486
+  },
+  {
+    "config": "E5-base-prompt",
+    "scenario": "S6",
+    "run_id": "f454e6df",
+    "status": "failed",
+    "topic": "YOLO nano 모델의 작은 물체 미탐 현상 분석과 사람의 검토(Review) 과정",
+    "evidence": [
+      "SUBMISSION.md",
+      "docs/REVIEW.md"
+    ],
+    "llm_ok": 10,
+    "requested_model_share": 0,
+    "models": {
+      "gemini-3.1-flash-lite": 4,
+      "gemini-3.5-flash-lite": 5,
+      "gemini-3-flash-preview": 1
+    },
+    "busy_retries": 31,
+    "review_failed": 0,
+    "schema_errors": 0,
+    "rejected_evidence": 0,
+    "code_blocks": 0,
+    "chars": 1675
+  },
+  {
+    "config": "E5-base-prompt",
+    "scenario": "S7",
+    "run_id": "7bfe2185",
+    "status": "failed",
+    "topic": null,
+    "evidence": [],
+    "llm_ok": 12,
+    "requested_model_share": 0,
+    "models": {
+      "gemini-3.1-flash-lite": 2,
+      "gemini-3.5-flash-lite": 10
+    },
+    "busy_retries": 11,
+    "review_failed": 0,
+    "schema_errors": 0,
+    "rejected_evidence": 0,
+    "code_blocks": 0,
+    "chars": 0
+  },
+  {
+    "config": "E5-base-prompt",
+    "scenario": "S8",
+    "run_id": "8a4b31c5",
+    "status": "failed",
+    "topic": null,
+    "evidence": [],
+    "llm_ok": 0,
+    "requested_model_share": null,
+    "models": {},
+    "busy_retries": 0,
+    "review_failed": 0,
+    "schema_errors": 0,
+    "rejected_evidence": 0,
+    "code_blocks": 0,
+    "chars": 0
+  }
+]

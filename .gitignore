@@ -46,3 +46,7 @@ next-env.d.ts
 /eval/results/*.tmp
 
 .vercel
+
+# Claude Code 하네스 중간 산출물
+/_workspace
+/_workspace_*

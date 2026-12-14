@@ -19,7 +19,10 @@
 > `npm run eval:report`가 `eval/results/*.json`에서 실패 실행을 모아 채웁니다. 실행 ID로 대시보드의 트레이스를 열어 원인을 확인합니다.
 
 <!-- auto-failures:start -->
-_실패한 실행 없음_
+| 설정 | 시나리오 | 실행 ID | 상태 | 자동 분류 | 실패 이유 / 증상 | 도구 순서 |
+|---|---|---|---|---|---|---|
+| E1-single | S7 | 142ef987 | completed | 억지 글감 (환각 위험) |  | github_get_repo → github_list_commits → github_get_file → github_get_file → github_list_commits → github_get_commit → github_list_issues → github_get_file → get |
+| E5-base-prompt | S6 | f454e6df | failed | 외부 오류/한도 | Gemini API 사용량 한도 초과 (무료 등급은 분당 요청 수가 적습니다. 잠시 후 이어서 실행하세요) | github_get_repo → github_list_commits → github_get_file → github_get_file → submit_topics → get_writing_rules → github_get_file → github_get_file → check_post_r |
 <!-- auto-failures:end -->
 
 ## 원인 분석과 개선
@@ -28,6 +31,8 @@ _실패한 실행 없음_
 |---|---|---|---|---|---|
 | 5d8101b4 (F1) | 환각된 근거 (오류 메시지) | ⑤ 작성 → ⑥ 검토 통과 | 작성 에이전트가 커밋 diff에는 "404(더 이상 제공 안 함)"만 있는데 `google.api_core.exceptions.NotFound: 404 Method not found...`라는 오류 문구를 지어내 코드 블록으로 넣음. 코드 검사(규칙·SHA·경로)는 오류 문구를 검사하지 않고, 검토 에이전트는 diff를 볼 도구가 없어 통과시킴. 사람이 승인 단계에서 발견해 직접 고친 뒤 승인 | 검토 에이전트에 `github_get_commit` 추가, 검토 프롬프트에 "코드·오류 메시지를 diff와 대조" 단계 추가, 작성 프롬프트에 "확인 못 한 오류 문구는 문장으로만" 규칙 추가 | S4 재실행: 검토 에이전트가 `github_get_commit`으로 diff를 열어 대조, 지어낸 코드 블록 0개, 규칙·근거 통과, `completed` (1건 확인 — 평가 전체로 재확인 필요) |
 | 5d8101b4 (F2) | 외부 오류 (Gemini 혼잡) | ② 수집, ⑤ 작성 | 무료 등급에서 `gemini-3.8-flash`가 503·시간 초과를 반복해 실행당 수 분을 버리고, 요청마다 다시 시도해 시간 한도(10분)를 넘김 | 503이면 바로 다음 대체 모델로, 혼잡한 모델은 5분 쿨다운, 단계 안에서 대체 모델 유지, 체인이 모두 혼잡하면 15초 뒤 한 바퀴 더, 이어서 실행 시 시간 한도 다시 세기 | 이후 같은 실행이 작성·검토까지 끝나 `completed` |
+| 142ef987 (F3) | 억지 글감 (내용 수준 환각) | E1 단일 에이전트 — 조사와 작성을 한 에이전트가 함 | 커밋이 Initial commit 1개뿐인 Hackathon 저장소(S7)에서, 다른 설정은 모두 "글감 부족"으로 멈췄지만 단일 에이전트는 "React 타이머 중복 생성 오류 해결기"를 끝까지 씀. 근거는 실제 파일(`src/pages/StretchPage.tsx`)과 초기 커밋이라 SHA·경로 검사는 통과 → **코드 검사로는 잡을 수 없는 유형**. 단일 에이전트에는 "근거가 부족하면 insufficient로 제출"하는 조사 단계와 사람의 글감 선택 단계가 없음 | 채택 설정에서 단일 에이전트 제외 (조사·작성 분리 + 사람 글감 선택 유지). 단일 에이전트를 쓴다면 "트러블슈팅 근거 커밋(수정 diff)이 없으면 중단" 규칙과 커밋 수 하한 필요 | baseline S7: 73초 만에 글감 부족 알림으로 종료 ✓ |
+| f454e6df (F4) | 외부 오류 (Gemini 분당 한도) | ② 수집 | E5 평가 중 혼잡 재시도가 실행당 14.7회까지 늘며 분당 요청 한도(429)를 넘김. 8초 대기 후 재시도·대체 모델 체인을 모두 써도 실패 | 실패 시 실행이 저장 지점에 남아 "이어서 실행" 가능. 평가는 시나리오 사이 간격을 두거나 유료 등급 사용 권장 | 미재실행 |
 
 ## 설계 단계에서 미리 막아 둔 실패
 

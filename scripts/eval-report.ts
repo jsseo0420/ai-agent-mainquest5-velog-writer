@@ -17,7 +17,7 @@ async function replaceBlock(file: string, marker: string, content: string) {
 
 async function main() {
   const dir = path.join("eval", "results");
-  const files = (await fs.readdir(dir).catch(() => [])).filter((f) => f.endsWith(".json")).sort();
+  const files = (await fs.readdir(dir).catch(() => [])).filter((f) => f.endsWith(".json") && f !== "analysis.json").sort();
   const sets = await Promise.all(files.map(async (f) => JSON.parse(await fs.readFile(path.join(dir, f), "utf8"))));
   if (!sets.length) return console.log("결과 없음. 먼저 npm run eval 을 실행하세요.");
 
@@ -33,7 +33,7 @@ async function main() {
     "|---|---|---|---|---|---|---|---|---|---|---|",
     ...rows,
     "",
-    `_자동 생성: ${new Date().toISOString().slice(0, 16).replace("T", " ")} · 결과 파일 eval/results/*.json_`,
+    `_자동 생성: ${new Date().toLocaleString("ko-KR", { timeZone: "Asia/Seoul" })} · 결과 파일 eval/results/*.json_`,
   ].join("\n");
   await replaceBlock(path.join("docs", "experiments.md"), "auto-table", table);
 

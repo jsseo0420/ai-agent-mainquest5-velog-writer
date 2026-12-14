@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "velog-rules": {
+      "command": "npx",
+      "args": ["tsx", "mcp/server.mts"]
+    }
+  }
+}
