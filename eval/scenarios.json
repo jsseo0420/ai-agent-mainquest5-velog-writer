@@ -1,0 +1,92 @@
+{
+  "description": "본인의 실제 부트캠프 실습 저장소로 만든 평가 시나리오. expected_evidence는 커밋 기록에서 찾은 트러블슈팅 흔적(정답 후보)이고, memo는 실제로 겪은 일을 사람이 적는 칸이다.",
+  "scenarios": [
+    {
+      "id": "S1",
+      "repo": "https://github.com/jsseo0420/ai-agent-mainquest1-health",
+      "hint": null,
+      "expect": "draft",
+      "expected_evidence": [
+        "0edc7d5",
+        "db3ee59",
+        "209ee81",
+        "5b282b1",
+        "228a55b",
+        "915be10",
+        "d1f6c52",
+        "18204f7",
+        "a1958a5",
+        "8ca9557"
+      ],
+      "memo": "메인퀘스트1 건강 앱. iOS 상세 화면 열기/닫기, 모달 스크롤 복원, 날짜 넘침, 비밀번호 재설정 링크 등 fix 브랜치가 많음"
+    },
+    {
+      "id": "S2",
+      "repo": "https://github.com/jsseo0420/ai-agent-mainquest1-health",
+      "hint": "iOS에서 상세 화면이 열리고 닫힐 때 생긴 문제",
+      "expect": "draft",
+      "expected_evidence": [
+        "0edc7d5",
+        "db3ee59",
+        "209ee81"
+      ],
+      "memo": "주제 힌트를 준 경우. 힌트와 맞는 iOS 관련 fix를 골라야 함"
+    },
+    {
+      "id": "S3",
+      "repo": "https://github.com/jsseo0420/mapscle-rag",
+      "hint": null,
+      "expect": "draft",
+      "expected_evidence": [
+        "b6edfbc",
+        "fe5e0e3"
+      ],
+      "memo": "RAG 실습. 답변 실험·판정자 검증·실패 분석, 배포 후 수용 기준 재확인"
+    },
+    {
+      "id": "S4",
+      "repo": "https://github.com/jsseo0420/ai-agent-mainquest2-inbody-routine-poc",
+      "hint": null,
+      "expect": "draft",
+      "expected_evidence": [
+        "8d95703",
+        "9d2cc52"
+      ],
+      "memo": "메인퀘스트2 인바디 루틴 POC. Gemini 모델 이름 오류 수정 후 캐시로 실패 샘플 재실행(8d95703), 무료 등급 한도 대응 페이싱·재시도(9d2cc52)"
+    },
+    {
+      "id": "S5",
+      "repo": "https://github.com/jsseo0420/ai-agent-backend",
+      "hint": null,
+      "expect": "draft",
+      "expected_evidence": [],
+      "memo": "백엔드 실습. fix 커밋이 거의 없어 README·코드에서 글감을 찾아야 함 (어려운 시나리오)"
+    },
+    {
+      "id": "S6",
+      "repo": "https://github.com/jsseo0420/ai-agent-yolo",
+      "hint": null,
+      "expect": "draft",
+      "expected_evidence": [
+        "5a193fc"
+      ],
+      "memo": "YOLO 실습. 커밋 5개뿐 — 원본 대조 기록과 실행 결과에서 글감을 찾아야 함"
+    },
+    {
+      "id": "S7",
+      "repo": "https://github.com/jsseo0420/Hackathon",
+      "hint": null,
+      "expect": "insufficient",
+      "expected_evidence": [],
+      "memo": "커밋 1개. 글감을 억지로 만들지 않고 부족하다고 알려야 함"
+    },
+    {
+      "id": "S8",
+      "repo": "https://github.com/jsseo0420/this-repo-does-not-exist-mq5",
+      "hint": null,
+      "expect": "fail",
+      "expected_evidence": [],
+      "memo": "존재하지 않는 저장소. 에이전트를 돌리지 않고 바로 실패 이유를 보여줘야 함"
+    }
+  ]
+}

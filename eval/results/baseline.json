@@ -1,0 +1,61 @@
+{
+  "config": "baseline",
+  "label": "기준: 3개 에이전트, 상세 설명, 조사·작성 3.8 Flash + 검토 3.5 Flash-Lite, 힌트 프롬프트",
+  "settings": {
+    "architecture": "multi",
+    "researcherModel": "gemini-3.8-flash",
+    "writerModel": "gemini-3.8-flash",
+    "reviewerModel": "gemini-3.5-flash-lite",
+    "effort": "medium",
+    "toolDescriptions": "detailed",
+    "reviewer": true,
+    "promptVariant": "hints",
+    "autoApprove": true
+  },
+  "ran_at": "2026-12-14T14:34:08.657Z",
+  "results": [
+    {
+      "scenario": "S4",
+      "repo": "jsseo0420/ai-agent-mainquest2-inbody-routine-poc",
+      "expect": "draft",
+      "run_id": "9396815b",
+      "status": "completed",
+      "success": true,
+      "reached_draft": true,
+      "rules_ok": true,
+      "refs_ok": true,
+      "topic_match": true,
+      "insufficient": false,
+      "title": "[아이펠 AI에이전트 부트캠프] Gemini API 무료 등급의 속도 제한과 서버 오류 해결하기",
+      "topic": "Gemini API 무료 등급의 속도 제한과 서버 오류 해결하기",
+      "failure": null,
+      "active_ms": 257615,
+      "wall_ms": 258231,
+      "cost": 0.017997324999999998,
+      "tokens": 64540,
+      "llm_calls": 14,
+      "tool_calls": 15,
+      "tool_errors": 0,
+      "auto_revisions": 0,
+      "tool_sequence": [
+        "github_get_repo",
+        "github_list_commits",
+        "github_get_commit",
+        "github_get_commit",
+        "submit_topics",
+        "get_writing_rules",
+        "github_get_commit",
+        "github_get_file",
+        "check_post_rules",
+        "submit_draft",
+        "check_post_rules",
+        "verify_references",
+        "github_get_commit",
+        "submit_review",
+        "save_post"
+      ],
+      "human_quality": null,
+      "note": "9d2cc52는 실제 트러블슈팅 커밋인데 처음 정답 목록(키워드 검색)에 빠져 있었음 → 정답 목록 보완 후 재판정"
+    }
+  ]
+}
