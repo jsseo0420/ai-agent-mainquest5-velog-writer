@@ -4,7 +4,7 @@
 
 실습 GitHub 저장소 URL을 넣으면 에이전트가 README·커밋·이슈를 직접 조사해 **트러블슈팅 글감**을 찾습니다. 사람이 글감을 고르면 정해진 규칙에 맞춰 **벨로그 회고 초안**을 쓰고, 스스로 검토해 고친 뒤 사람의 승인을 받아 저장합니다.
 
-- 배포 URL: **(배포 후 기입)**
+- 배포 URL: **https://ai-agent-mainquest5-velog-writer.vercel.app**
 - 기획 문서: [PRD.md](PRD.md)
 - 실험 결과: [docs/experiments.md](docs/experiments.md) · 실패 사례: [docs/failures.md](docs/failures.md) · 수용 기준 점검: [docs/acceptance.md](docs/acceptance.md)
 
@@ -118,7 +118,7 @@ npm run eval:report
 ### 배포 (Vercel)
 
 1. GitHub에 올린 저장소를 Vercel에서 Import
-2. Storage에서 Postgres(Neon) 연결 → `DATABASE_URL` 자동 등록
+2. Storage에서 Postgres(Neon) 연결 → `DATABASE_URL` 자동 등록 (CLI: `vercel integration add neon --billing-plan free_v3`)
 3. 환경변수: `GEMINI_API_KEY`(필수), `GITHUB_TOKEN`(권장, 공개 저장소 읽기 전용), `EVAL_SECRET`(평가용), `DAILY_RUN_LIMIT`
 4. 배포 후 [docs/acceptance.md](docs/acceptance.md)의 수용 기준으로 다시 확인
 

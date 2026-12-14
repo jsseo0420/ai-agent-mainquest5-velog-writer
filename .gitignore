@@ -44,3 +44,5 @@ next-env.d.ts
 # local data
 /.data
 /eval/results/*.tmp
+
+.vercel
