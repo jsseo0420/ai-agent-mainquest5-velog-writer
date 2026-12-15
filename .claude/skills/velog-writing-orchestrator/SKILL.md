@@ -1,6 +1,6 @@
 ---
 name: velog-writing-orchestrator
-description: "실습 GitHub 저장소로 아이펠 AI에이전트 부트캠프 벨로그 회고 글을 3인 팀(조사 velog-researcher → 작성 velog-writer ⇄ 검토 velog-reviewer)으로 만드는 오케스트레이터. 글감 선택과 최종 승인은 사람이 한다. '벨로그 글 써줘', '회고 글 써줘', '벨로그 초안', '/velog-writing-orchestrator owner/repo' 요청 시 반드시 사용. 후속 작업도 이 스킬로 처리한다: '다시 실행', '재실행', '이어서', '초안 수정', '보완', '결과 개선', '이전 결과 기반으로', '글감만 다시', '검토만 다시', '해결방법만 다시'."
+description: "실습 GitHub 저장소로 아이펠 AI에이전트 부트캠프 벨로그 회고 글을 3인 팀(조사 velog-researcher → 작성 velog-writer ⇄ 검토 velog-reviewer)으로 만드는 오케스트레이터. 글감 선택과 최종 승인은 사람이 한다. '벨로그 글 써줘', '벨로그 회고 써줘', '회고 글 써줘'(플랫폼을 말하지 않으면 벨로그로 본다), '벨로그 초안', '/velog-writing-orchestrator owner/repo' 요청 시 반드시 사용. 벨로그 글·초안·글감에 대한 후속 작업도 이 스킬로 처리한다: '벨로그 글 다시 실행', '초안 재실행', '벨로그 글 이어서', '초안 수정', '초안 보완', '이전 초안 기반으로 개선', '글감만 다시', '검토만 다시', '해결방법만 다시'. 다음에는 쓰지 않는다: 다른 플랫폼(티스토리·브런치 등) 글, 번역, 썸네일·이미지, 웹앱의 평가·배포·테스트 재실행, 벨로그 규칙에 대한 단순 질문."
 allowed-tools: Agent AskUserQuestion Read Write Bash(gh api:*) Bash(npx tsx scripts/check-post.ts:*) Bash(mv _workspace:*) Bash(mkdir:*)
 ---
 
