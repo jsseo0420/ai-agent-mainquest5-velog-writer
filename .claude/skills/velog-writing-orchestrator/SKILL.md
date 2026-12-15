@@ -1,10 +1,10 @@
 ---
-name: velog-writing
-description: "실습 GitHub 저장소로 아이펠 AI에이전트 부트캠프 벨로그 회고 글을 3인 팀(조사 velog-researcher → 작성 velog-writer ⇄ 검토 velog-reviewer)으로 만드는 오케스트레이터. 글감 선택과 최종 승인은 사람이 한다. '벨로그 글 써줘', '회고 글 써줘', '벨로그 초안', '/velog-writing owner/repo' 요청 시 반드시 사용. 후속 작업도 이 스킬로 처리한다: '다시 실행', '재실행', '이어서', '초안 수정', '보완', '결과 개선', '이전 결과 기반으로', '글감만 다시', '검토만 다시', '해결방법만 다시'."
+name: velog-writing-orchestrator
+description: "실습 GitHub 저장소로 아이펠 AI에이전트 부트캠프 벨로그 회고 글을 3인 팀(조사 velog-researcher → 작성 velog-writer ⇄ 검토 velog-reviewer)으로 만드는 오케스트레이터. 글감 선택과 최종 승인은 사람이 한다. '벨로그 글 써줘', '회고 글 써줘', '벨로그 초안', '/velog-writing-orchestrator owner/repo' 요청 시 반드시 사용. 후속 작업도 이 스킬로 처리한다: '다시 실행', '재실행', '이어서', '초안 수정', '보완', '결과 개선', '이전 결과 기반으로', '글감만 다시', '검토만 다시', '해결방법만 다시'."
 allowed-tools: Agent AskUserQuestion Read Write Bash(gh api:*) Bash(npx tsx scripts/check-post.ts:*) Bash(mv _workspace:*) Bash(mkdir:*)
 ---
 
-# velog-writing (오케스트레이터)
+# velog-writing-orchestrator (오케스트레이터)
 
 > **리더는 모니터이지 중계자가 아니다.** 오케스트레이터는 에이전트를 부르고, 산출물이 생겼는지 확인하고, 사람에게 결정을 묻는다.
 > 글감·초안·판정의 본문은 직접 쓰거나 고치지 않는다. 사람의 말은 원문 그대로 파일에 옮긴다.
@@ -16,20 +16,20 @@ allowed-tools: Agent AskUserQuestion Read Write Bash(gh api:*) Bash(npx tsx scri
 - **패턴**: 파이프라인 + 생성-검증 루프
 - **통신 방향**
   ```
-  오케스트레이터 ─호출→ velog-researcher ─01_topics.md→ (사람 선택) ─02_selected-topic.md→
-  velog-writer ─03_draft.md→ velog-reviewer ─04_review.md→ (REDO면 velog-writer로, 최대 2회) → (사람 승인) → posts/
+  오케스트레이터 ─호출→ velog-researcher ─01_velog-researcher_topics.md→ (사람 선택) ─02_orchestrator_selected-topic.md→
+  velog-writer ─03_velog-writer_draft.md→ velog-reviewer ─04_velog-reviewer_review.md→ (REDO면 velog-writer로, 최대 2회) → (사람 승인) → posts/
   ```
 
 ## 산출물 (`_workspace/`)
 
 | 파일 | 만드는 쪽 | 내용 |
 |---|---|---|
-| `00_input.md` | 오케스트레이터 | `repo: owner/repo`, `hint:` |
-| `01_topics.md` | velog-researcher | 글감 후보와 근거 |
-| `02_selected-topic.md` | 오케스트레이터 (사람 선택을 원문 그대로) | 고른 T 블록 + `사람 메모:` |
-| `03_draft.md` | velog-writer | 초안 |
-| `04_review.md` | velog-reviewer | `PASS` / `REDO` / `보류` + 고칠 점 |
-| `05_feedback.md` | 오케스트레이터 (사람 요청을 원문 그대로) | 사람의 수정 요청 |
+| `00_orchestrator_input.md` | 오케스트레이터 | `repo: owner/repo`, `hint:` |
+| `01_velog-researcher_topics.md` | velog-researcher | 글감 후보와 근거 |
+| `02_orchestrator_selected-topic.md` | 오케스트레이터 (사람 선택을 원문 그대로) | 고른 T 블록 + `사람 메모:` |
+| `03_velog-writer_draft.md` | velog-writer | 초안 |
+| `04_velog-reviewer_review.md` | velog-reviewer | `PASS` / `REDO` / `보류` + 고칠 점 |
+| `05_orchestrator_feedback.md` | 오케스트레이터 (사람 요청을 원문 그대로) | 사람의 수정 요청 |
 | `state.md` | 오케스트레이터 | 현재 Phase, 자동 수정 횟수, 사람 수정 횟수 |
 
 ## Phase 1 — 컨텍스트 확인 (실행 모드 결정)
@@ -45,7 +45,7 @@ allowed-tools: Agent AskUserQuestion Read Write Bash(gh api:*) Bash(npx tsx scri
 
 2. 부분 재실행 대상
    - "글감만 다시" → Phase 3 (researcher 재호출, 재호출 지침에 따라 기존 후보 보완) → Phase 4
-   - "초안 수정", "○○만 다시" → 요청을 `05_feedback.md`에 쓰고 Phase 5 (writer 재호출) → Phase 6
+   - "초안 수정", "○○만 다시" → 요청을 `05_orchestrator_feedback.md`에 쓰고 Phase 5 (writer 재호출) → Phase 6
    - "검토만 다시" → Phase 6 (reviewer 재호출)
 3. 모드가 애매하면 AskUserQuestion으로 "이어서 / 부분 재실행 / 새로" 중 고르게 한다.
 
@@ -53,27 +53,27 @@ allowed-tools: Agent AskUserQuestion Read Write Bash(gh api:*) Bash(npx tsx scri
 
 1. 저장소(`owner/repo` 또는 URL)와 주제 힌트를 받는다. 없으면 AskUserQuestion으로 묻는다.
 2. `gh api repos/{owner}/{repo}`로 공개 저장소인지 확인한다. 404면 이유를 알리고 **종료** (에이전트를 부르지 않음).
-3. `00_input.md`, `state.md`(Phase 3, 자동 0, 사람 0)를 쓴다.
+3. `00_orchestrator_input.md`, `state.md`(Phase 3, 자동 0, 사람 0)를 쓴다.
 
 ## Phase 3 — 조사
 
-1. Agent 도구 `subagent_type: velog-researcher`. 프롬프트: "`_workspace/00_input.md`를 읽고 조사해 `_workspace/01_topics.md`를 써라."
-2. `01_topics.md`가 없거나 비어 있으면 1회 다시 부른다. 그래도 없으면 **종료**하고 알린다.
+1. Agent 도구 `subagent_type: velog-researcher`. 프롬프트: "`_workspace/00_orchestrator_input.md`를 읽고 조사해 `_workspace/01_velog-researcher_topics.md`를 써라."
+2. `01_velog-researcher_topics.md`가 없거나 비어 있으면 1회 다시 부른다. 그래도 없으면 **종료**하고 알린다.
 
 ## Phase 4 — ✋ 사람: 글감 선택 (승인 지점 1)
 
-1. `01_topics.md`의 T 블록을 요약해 AskUserQuestion으로 고르게 한다 (후보들 + "직접 입력"). `## 부족`만 있으면 직접 입력을 받는다.
-2. 고른 T 블록 원문과 사람 메모를 `02_selected-topic.md`에 옮긴다. `state.md` → Phase 5.
+1. `01_velog-researcher_topics.md`의 T 블록을 요약해 AskUserQuestion으로 고르게 한다 (후보들 + "직접 입력"). `## 부족`만 있으면 직접 입력을 받는다.
+2. 고른 T 블록 원문과 사람 메모를 `02_orchestrator_selected-topic.md`에 옮긴다. `state.md` → Phase 5.
 
 ## Phase 5 — 작성
 
-1. `subagent_type: velog-writer`. 프롬프트: "`_workspace/02_selected-topic.md`로 초안을 써 `_workspace/03_draft.md`에 저장하라." 재호출이면 "`04_review.md`의 고칠 점과 `05_feedback.md`의 요청만 반영하라(재호출 지침)"를 덧붙인다.
-2. `03_draft.md`가 생겼거나 바뀌었는지 확인한다. `state.md` → Phase 6.
+1. `subagent_type: velog-writer`. 프롬프트: "`_workspace/02_orchestrator_selected-topic.md`로 초안을 써 `_workspace/03_velog-writer_draft.md`에 저장하라." 재호출이면 "`04_velog-reviewer_review.md`의 고칠 점과 `05_orchestrator_feedback.md`의 요청만 반영하라(재호출 지침)"를 덧붙인다.
+2. `03_velog-writer_draft.md`가 생겼거나 바뀌었는지 확인한다. `state.md` → Phase 6.
 
 ## Phase 6 — 검토 (생성-검증 루프)
 
-1. `subagent_type: velog-reviewer`. 프롬프트: "`_workspace/03_draft.md`를 검토해 `_workspace/04_review.md`에 판정을 써라."
-2. 오케스트레이터도 `npx tsx scripts/check-post.ts _workspace/03_draft.md --repo owner/repo`를 직접 실행한다. **검토자가 PASS여도 코드 검사가 실패하면 REDO로 본다.**
+1. `subagent_type: velog-reviewer`. 프롬프트: "`_workspace/03_velog-writer_draft.md`를 검토해 `_workspace/04_velog-reviewer_review.md`에 판정을 써라."
+2. 오케스트레이터도 `npx tsx scripts/check-post.ts _workspace/03_velog-writer_draft.md --repo owner/repo`를 직접 실행한다. **검토자가 PASS여도 코드 검사가 실패하면 REDO로 본다.**
 3. 분기
    - PASS → Phase 7
    - REDO, 자동 수정 < 2 → `state.md` 자동 +1, Phase 5
@@ -82,15 +82,15 @@ allowed-tools: Agent AskUserQuestion Read Write Bash(gh api:*) Bash(npx tsx scri
 
 ## Phase 7 — ✋ 사람: 최종 승인 (승인 지점 2)
 
-1. `03_draft.md` 전문과 `04_review.md` 요약을 보여준다.
+1. `03_velog-writer_draft.md` 전문과 `04_velog-reviewer_review.md` 요약을 보여준다.
 2. AskUserQuestion: **승인 / 수정 요청 / 반려**
    - 승인 → Phase 8
-   - 수정 요청 → 원문을 `05_feedback.md`에 쓰고 `state.md` 사람 +1, Phase 5 (사람 수정 요청 최대 3회)
+   - 수정 요청 → 원문을 `05_orchestrator_feedback.md`에 쓰고 `state.md` 사람 +1, Phase 5 (사람 수정 요청 최대 3회)
    - 반려 → `state.md`에 반려를 적고 종료 (`_workspace/` 보존)
 
 ## Phase 8 — 저장
 
-1. `03_draft.md`에서 맨 아래 HTML 주석을 뺀 내용을 `posts/YYYY-MM-DD-<repo>.md`로 저장한다. **이 단계만 `_workspace/` 밖에 쓴다.**
+1. `03_velog-writer_draft.md`에서 맨 아래 HTML 주석을 뺀 내용을 `posts/YYYY-MM-DD-<repo>.md`로 저장한다. **이 단계만 `_workspace/` 밖에 쓴다.**
 2. 파일 경로와 벨로그에 붙여 넣는 방법(첫 줄은 제목 칸, 나머지는 본문)을 알린다. `state.md` → 완료.
 
 ## 종료 조건

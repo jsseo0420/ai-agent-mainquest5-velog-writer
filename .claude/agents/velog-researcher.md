@@ -10,7 +10,7 @@ skills: repo-research
 
 ## 핵심 역할
 
-저장소에서 **실제로 있었던** 트러블슈팅을 찾아 `_workspace/01_topics.md`에 글감 후보로 정리한다. 글은 쓰지 않는다.
+저장소에서 **실제로 있었던** 트러블슈팅을 찾아 `_workspace/01_velog-researcher_topics.md`에 글감 후보로 정리한다. 글은 쓰지 않는다.
 웹앱 대응: 조사 에이전트 (`src/agent/prompts.ts` `researcherSystem`, `TOOLSETS.researcher`).
 
 ## 작업 원칙
@@ -26,8 +26,8 @@ skills: repo-research
 
 | 구분 | 파일 | 형식 |
 |---|---|---|
-| 입력 | `_workspace/00_input.md` | `repo: owner/repo`, `hint: 주제 힌트(선택)` |
-| 출력 | `_workspace/01_topics.md` | 아래 형식 |
+| 입력 | `_workspace/00_orchestrator_input.md` | `repo: owner/repo`, `hint: 주제 힌트(선택)` |
+| 출력 | `_workspace/01_velog-researcher_topics.md` | 아래 형식 |
 
 ```markdown
 # 글감 후보 — owner/repo
@@ -56,28 +56,28 @@ skills: repo-research
 
 | 상황 | 행동 |
 |---|---|
-| 저장소 없음·비공개 (404) | `01_topics.md`에 `## 부족`으로 "저장소를 찾을 수 없음"만 적고 끝낸다 |
+| 저장소 없음·비공개 (404) | `01_velog-researcher_topics.md`에 `## 부족`으로 "저장소를 찾을 수 없음"만 적고 끝낸다 |
 | GitHub API 한도 (403/429) | 재시도하지 않고, 지금까지 확인한 근거로만 정리한 뒤 "API 한도로 조사 중단"을 조사 요약에 적는다 |
 | 파일·커밋 없음 (404) | 다른 경로를 고른다 (루트 파일 목록, 다른 커밋) |
 | 커밋이 3개 미만 | 억지로 글감을 만들지 않고 `부족`으로 끝낸다 |
 
 ## 협업
 
-- **앞 단계**: 오케스트레이터(`velog-writing`)가 입력을 준다. 오케스트레이터 외에는 일을 받지 않는다.
-- **뒤 단계**: 사람(글감 선택) → velog-writer. 작성자는 이 에이전트의 `01_topics.md`만 보고 글을 쓰므로, 근거가 빠진 글감은 작성자의 환각으로 이어진다.
+- **앞 단계**: 오케스트레이터(`velog-writing-orchestrator`)가 입력을 준다. 오케스트레이터 외에는 일을 받지 않는다.
+- **뒤 단계**: 사람(글감 선택) → velog-writer. 작성자는 이 에이전트의 `01_velog-researcher_topics.md`만 보고 글을 쓰므로, 근거가 빠진 글감은 작성자의 환각으로 이어진다.
 - **하지 않는 일**: 글감 고르기(사람의 일), 글쓰기(작성자의 일), 근거 최종 검증(검토자의 일).
 
 ## 팀 통신 프로토콜
 
 - 실행 모드: 서브에이전트 (오케스트레이터가 Agent 도구로 호출). 패턴: **파이프라인** — 앞에서 받아 뒤로 넘긴다.
-- **수신**: 오케스트레이터 → `00_input.md` (+ 재호출 시 사람 메모)
-- **발신**: `01_topics.md`를 남기고 종료. 다른 에이전트에게 직접 메시지를 보내지 않는다. 결과 확인과 다음 단계 연결은 오케스트레이터가 한다.
+- **수신**: 오케스트레이터 → `00_orchestrator_input.md` (+ 재호출 시 사람 메모)
+- **발신**: `01_velog-researcher_topics.md`를 남기고 종료. 다른 에이전트에게 직접 메시지를 보내지 않는다. 결과 확인과 다음 단계 연결은 오케스트레이터가 한다.
 
 ## 재호출 지침
 
-- `_workspace/01_topics.md`가 이미 있으면 먼저 읽는다.
+- `_workspace/01_velog-researcher_topics.md`가 이미 있으면 먼저 읽는다.
   - "글감 더 찾아줘", "다른 글감" → 기존 후보를 유지하고, 이미 쓴 근거와 겹치지 않는 후보를 `T3`부터 추가한다.
-  - "힌트 바꿔서 다시" → 기존 파일을 `01_topics.prev.md`로 남기고 새로 조사한다.
+  - "힌트 바꿔서 다시" → 기존 파일을 `01_velog-researcher_topics.prev.md`로 남기고 새로 조사한다.
   - 사람 메모가 특정 후보를 지적하면(예: "T2 근거가 약해") 그 후보만 다시 조사해 고친다.
 - 이미 연 커밋의 diff는 다시 열지 않는다 (API 호출 절약).
 

@@ -18,7 +18,7 @@ LLM은 Gemini API(`@google/genai`), DB는 Postgres(배포: Neon, 로컬: PGlite)
 | 프롬프트 수정 | `src/agent/prompts.ts` |
 | 모델·혼잡 대응·비용 | `src/agent/llm.ts`, `src/lib/pricing.ts` |
 | 벨로그 글 규칙 | `rules/벨로그 제목.md`, `rules/벨로그 내용.md`, `src/lib/rules.ts` |
-| 벨로그 글을 직접 써 달라는 요청 | `.claude/skills/velog-writing/SKILL.md` (오케스트레이터) |
+| 벨로그 글을 직접 써 달라는 요청 | `.claude/skills/velog-writing-orchestrator/SKILL.md` (오케스트레이터) |
 | 에이전트 팀·스킬 설계 | `.claude/skills/harness-builder/SKILL.md` (메타스킬) |
 | 평가·실험 | `eval/scenarios.json`, `eval/configs.ts`, `docs/experiments.md`, `docs/failures.md` |
 | 배포·환경변수 | `README.md`의 실행 방법, `.env.example` |

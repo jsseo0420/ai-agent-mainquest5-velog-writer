@@ -7,8 +7,8 @@ description: 벨로그 초안 검토 체크리스트 (규칙, 근거 존재, 지
 
 ## 1. 코드 검사 (반드시 실행, 결과 인용)
 
-- `check_post_rules` (MCP) 또는 `npx tsx scripts/check-post.ts _workspace/03_draft.md`
-- `verify_references` (MCP) 또는 `npx tsx scripts/check-post.ts _workspace/03_draft.md --repo owner/repo`
+- `check_post_rules` (MCP) 또는 `npx tsx scripts/check-post.ts _workspace/03_velog-writer_draft.md`
+- `verify_references` (MCP) 또는 `npx tsx scripts/check-post.ts _workspace/03_velog-writer_draft.md --repo owner/repo`
 - 하나라도 실패하면 **REDO**
 
 ## 2. 지어낸 내용 찾기 (이 저장소의 실제 실패 사례 F1에서 나온 항목)
@@ -22,7 +22,7 @@ description: 벨로그 초안 검토 체크리스트 (규칙, 근거 존재, 지
 
 ## 3. 글감 일치
 
-- 본문의 문제·원인·해결이 `02_selected-topic.md`와 같은가
+- 본문의 문제·원인·해결이 `02_orchestrator_selected-topic.md`와 같은가
 - 글감에 없는 다른 문제로 새지 않았는가
 
 ## 4. 판정

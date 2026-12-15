@@ -84,7 +84,7 @@
 
 ### 5. 확장
 
-- **Claude Code 하네스** ([.claude/](.claude)): 메타스킬 `harness-builder`로 설계한 조사·작성·검토 에이전트 3개(교재 8섹션 구조), 에이전트별 스킬 3개, 오케스트레이터 `velog-writing`(재실행·부분 재실행 지원). 진입점은 [CLAUDE.md](CLAUDE.md)의 `## 하네스:` 포인터
+- **Claude Code 하네스** ([.claude/](.claude)): 메타스킬 `harness-builder`로 설계한 조사·작성·검토 에이전트 3개(교재 8섹션 구조), 에이전트별 스킬 3개, 오케스트레이터 `velog-writing-orchestrator`(재실행·부분 재실행 지원). 진입점은 [CLAUDE.md](CLAUDE.md)의 `## 하네스:` 포인터. 메타스킬 Phase 6 검증 결과는 [docs/harness-test-report.md](docs/harness-test-report.md) (구조 검사 69개 통과, With/Without 비교)
 - **MCP 서버** ([mcp/server.mts](mcp/server.mts)): 웹앱과 같은 규칙·검사 코드를 `get_writing_rules`, `check_post_rules`, `verify_references` MCP 도구로 노출 → Claude Code에서도 같은 규칙으로 글을 쓰고 검사
 - 멀티 에이전트(조사·작성·검토), 검토 에이전트 판단 + 코드 검사 이중 확인, 실시간 진행 UI
 

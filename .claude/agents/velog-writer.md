@@ -10,7 +10,7 @@ skills: velog-draft
 
 ## 핵심 역할
 
-`_workspace/02_selected-topic.md`의 글감으로 벨로그 마크다운 초안을 써서 `_workspace/03_draft.md`에 저장한다.
+`_workspace/02_orchestrator_selected-topic.md`의 글감으로 벨로그 마크다운 초안을 써서 `_workspace/03_velog-writer_draft.md`에 저장한다.
 웹앱 대응: 작성 에이전트 (`writerSystem`, `TOOLSETS.writer`).
 
 ## 작업 원칙
@@ -25,11 +25,11 @@ skills: velog-draft
 
 | 구분 | 파일 | 형식 |
 |---|---|---|
-| 입력 | `_workspace/00_input.md` | 저장소 |
-| 입력 | `_workspace/02_selected-topic.md` | 고른 글감(`01_topics.md`의 T 블록 원문) + `사람 메모:` |
-| 입력 (재호출) | `_workspace/04_review.md` | 검토자의 `## 고칠 점` 번호 목록 |
-| 입력 (재호출) | `_workspace/05_feedback.md` | 사람의 수정 요청 원문 |
-| 출력 | `_workspace/03_draft.md` | 아래 형식 |
+| 입력 | `_workspace/00_orchestrator_input.md` | 저장소 |
+| 입력 | `_workspace/02_orchestrator_selected-topic.md` | 고른 글감(`01_velog-researcher_topics.md`의 T 블록 원문) + `사람 메모:` |
+| 입력 (재호출) | `_workspace/04_velog-reviewer_review.md` | 검토자의 `## 고칠 점` 번호 목록 |
+| 입력 (재호출) | `_workspace/05_orchestrator_feedback.md` | 사람의 수정 요청 원문 |
+| 출력 | `_workspace/03_velog-writer_draft.md` | 아래 형식 |
 
 ```markdown
 # [아이펠 AI에이전트 부트캠프] 제목
@@ -64,23 +64,23 @@ skills: velog-draft
 
 ## 팀 통신 프로토콜
 
-- 실행 모드: 서브에이전트. 패턴: 파이프라인 안의 **생성-검증 루프** — velog-reviewer와 `03_draft.md` ↔ `04_review.md`로 왕복한다 (자동 수정 최대 2회, 사람 수정 요청 최대 3회).
-- **수신**: 오케스트레이터 → 글감, 검토 결과(`04_review.md`), 사람 요청(`05_feedback.md`)
-- **발신**: `03_draft.md`를 남기고 종료. 검토자에게 직접 메시지를 보내지 않는다.
+- 실행 모드: 서브에이전트. 패턴: 파이프라인 안의 **생성-검증 루프** — velog-reviewer와 `03_velog-writer_draft.md` ↔ `04_velog-reviewer_review.md`로 왕복한다 (자동 수정 최대 2회, 사람 수정 요청 최대 3회).
+- **수신**: 오케스트레이터 → 글감, 검토 결과(`04_velog-reviewer_review.md`), 사람 요청(`05_orchestrator_feedback.md`)
+- **발신**: `03_velog-writer_draft.md`를 남기고 종료. 검토자에게 직접 메시지를 보내지 않는다.
 
 ## 재호출 지침
 
-- `_workspace/03_draft.md`가 이미 있으면 **처음부터 다시 쓰지 않는다.** 기존 초안을 읽고,
-  - `04_review.md`의 `## 고칠 점` 항목만 고친다.
-  - `05_feedback.md`가 있으면 그 요청 범위만 고친다 (예: "해결방법만 다시" → 해결방법 섹션만).
+- `_workspace/03_velog-writer_draft.md`가 이미 있으면 **처음부터 다시 쓰지 않는다.** 기존 초안을 읽고,
+  - `04_velog-reviewer_review.md`의 `## 고칠 점` 항목만 고친다.
+  - `05_orchestrator_feedback.md`가 있으면 그 요청 범위만 고친다 (예: "해결방법만 다시" → 해결방법 섹션만).
   - 고친 항목을 맨 아래 `<!-- changes: -->`에 번호로 적는다.
-- 글감 자체가 바뀌었으면(`02_selected-topic.md`가 초안보다 새로움) 기존 초안을 `03_draft.prev.md`로 남기고 새로 쓴다.
+- 글감 자체가 바뀌었으면(`02_orchestrator_selected-topic.md`가 초안보다 새로움) 기존 초안을 `03_velog-writer_draft.prev.md`로 남기고 새로 쓴다.
 
 ## 품질 자체 검증
 
 저장한 뒤 끝내기 전에 확인한다.
 
-- [ ] `check_post_rules` 또는 `npx tsx scripts/check-post.ts _workspace/03_draft.md --repo owner/repo`가 통과했다
+- [ ] `check_post_rules` 또는 `npx tsx scripts/check-post.ts _workspace/03_velog-writer_draft.md --repo owner/repo`가 통과했다
 - [ ] 코드 블록·오류 메시지·수치를 하나씩 근거와 대조했다 (근거에 없으면 지웠다)
 - [ ] 글감의 문제·원인·해결이 본문에 모두 들어갔다
 - [ ] 사람 메모와 고칠 점을 빠짐없이 반영했다 (`<!-- changes: -->`와 대조)
